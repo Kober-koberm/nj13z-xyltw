@@ -1,0 +1,139 @@
+/* main_styles.css */
+
+/* 定义颜色变量 */
+:root {
+    --school-blue: #1A4D8D; /* 深海蓝 - 南京十三中主题色 */
+    --vibrant-green: #4CAF50; /* 活力绿 - 用于通知和未读消息 */
+}
+
+/* 通用颜色和按钮样式 */
+.bg-school-blue { background-color: var(--school-blue) !important; }
+.text-school-blue { color: var(--school-blue) !important; }
+.btn-school-blue { 
+    background-color: var(--school-blue); 
+    border-color: var(--school-blue);
+    color: white;
+}
+.btn-school-blue:hover {
+    background-color: #143a6b;
+    border-color: #143a6b;
+}
+
+/* --- 官网首页 (index.html) 样式 --- */
+.hero-section { min-height: 80vh; padding-top: 5rem; }
+.feature-icon-box { 
+    transition: transform 0.3s; 
+    cursor: pointer;
+    min-height: 200px;
+}
+.feature-icon-box:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); }
+/* 登录/注册 Tab 切换样式 */
+.nav-link.active {
+    color: var(--school-blue) !important;
+    border-color: var(--school-blue) !important;
+}
+
+/* --- 登录/注册页 (login_register.html) 样式 --- */
+.auth-container { 
+    max-width: 450px; 
+    margin: 10vh auto;
+    padding: 40px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+}
+body.auth-body { background-color: #f4f7f6; }
+
+
+/* --- 主聊天页 (chat_main.html) 样式 --- */
+
+/* 确保容器占满屏幕 */
+.chat-app-container {
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* A. 导航栏样式 */
+#nav-sidebar {
+    width: 250px; /* 固定宽度 */
+    background-color: var(--school-blue) !important;
+}
+#nav-sidebar .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.2); 
+    color: white !important;
+}
+
+/* B. 频道列表样式 */
+#channel-list {
+    width: 300px; /* 固定宽度 */
+    background-color: #ffffff;
+}
+#channel-list .badge.bg-success {
+    background-color: var(--vibrant-green) !important; /* 未读消息颜色 */
+}
+
+/* C. 主聊天区样式 */
+#messages-display {
+    height: 100%; 
+    background-color: #f7f7f7; 
+}
+#main-chat-area {
+    width: calc(100% - 550px); /* 动态计算剩余宽度 */
+}
+
+/* 消息气泡样式 */
+.message-bubble {
+    max-width: 75%;
+    word-wrap: break-word;
+    margin-top: 5px;
+    font-size: 0.95rem;
+}
+.message-bubble.received {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+}
+.message-bubble.sent {
+    background-color: var(--school-blue) !important;
+    color: white;
+}
+.chat-input-area .btn-primary {
+    background-color: var(--school-blue);
+    border-color: var(--school-blue);
+}
+
+/* 响应式调整 (小屏幕上隐藏导航栏和列表) */
+@media (max-width: 992px) {
+    #nav-sidebar, #channel-list {
+        display: none !important;
+    }
+    #main-chat-area {
+        width: 100% !important;
+    }
+}
+
+/* NEW: Forum Layout */
+.forum-container { display: grid; grid-template-columns: 1fr 3fr; gap: 20px; }
+.board-list { background: #f8f9fa; padding: 15px; border-radius: 8px; }
+.post-card { border: 1px solid #ddd; padding: 15px; margin-bottom: 10px; border-radius: 8px; }
+.post-card:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+.reply-form { margin-top: 10px; }
+.notification-bell { position: relative; }
+.notification-bell .badge { position: absolute; top: -5px; right: -10px; }
+
+/* Admin Dashboard */
+.admin-panel { background: #fff; padding: 20px; border: 1px solid var(--school-blue); }
+
+/* Role badges */
+.role-badge { 
+  font-size: 0.8em; padding: 2px 6px; border-radius: 4px; color: white;
+}
+.role-admin { background: #ff0000; } /* Red for admin */
+.role-moderator { background: #ffa500; } /* Orange */
+.role-student { background: #0000ff; } /* Blue */
+.role-super_admin { background: #800080; } /* Purple */
+.role-banned { background: #808080; display: none; } /* Hidden */
+
+/* Feedback and Report Forms */
+.feedback-form, .report-form { margin-top: 20px; padding: 10px; border: 1px solid #ccc; border-radius: 8px; }
+
+/* Custom title */
+.custom-title { font-style: italic; color: #666; }
